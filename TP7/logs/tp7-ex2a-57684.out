@@ -1,0 +1,75 @@
+époque   1  perte 1.8900  test 0.4164  14.5 s
+époque   2  perte 1.3448  test 0.5376  7.2 s
+époque   3  perte 1.0417  test 0.6326  7.2 s
+époque   4  perte 0.8383  test 0.7138  7.3 s
+époque   5  perte 0.6985  test 0.7267  7.2 s
+époque   6  perte 0.6029  test 0.7540  7.2 s
+époque   7  perte 0.5379  test 0.7462  7.3 s
+époque   8  perte 0.4862  test 0.8052  7.2 s
+époque   9  perte 0.4331  test 0.8333  7.3 s
+époque  10  perte 0.3971  test 0.7579  7.3 s
+époque  11  perte 0.3708  test 0.8496  7.3 s
+époque  12  perte 0.3288  test 0.7923  7.4 s
+époque  13  perte 0.3113  test 0.8563  7.3 s
+époque  14  perte 0.2841  test 0.8431  7.4 s
+époque  15  perte 0.2550  test 0.8539  7.3 s
+époque  16  perte 0.2297  test 0.8803  7.3 s
+époque  17  perte 0.2108  test 0.8719  7.3 s
+époque  18  perte 0.1877  test 0.8816  7.3 s
+époque  19  perte 0.1652  test 0.8906  7.4 s
+époque  20  perte 0.1395  test 0.8963  7.3 s
+époque  21  perte 0.1177  test 0.9040  7.3 s
+époque  22  perte 0.0951  test 0.9108  7.3 s
+époque  23  perte 0.0743  test 0.9176  7.3 s
+époque  24  perte 0.0608  test 0.9203  7.3 s
+époque  25  perte 0.0463  test 0.9233  7.3 s
+époque  26  perte 0.0355  test 0.9259  7.3 s
+époque  27  perte 0.0286  test 0.9259  7.4 s
+époque  28  perte 0.0244  test 0.9269  7.4 s
+époque  29  perte 0.0224  test 0.9268  7.4 s
+époque  30  perte 0.0225  test 0.9260  7.4 s
+époque   1  perte 3.0630  test 0.1082  1.8 s
+époque   2  perte 2.1936  test 0.2192  1.3 s
+époque   3  perte 1.9518  test 0.2945  1.3 s
+époque   4  perte 1.8375  test 0.3402  1.3 s
+époque   5  perte 1.7442  test 0.3740  1.3 s
+époque   6  perte 1.6608  test 0.3706  1.3 s
+époque   7  perte 1.6105  test 0.4048  1.3 s
+époque   8  perte 1.5131  test 0.3981  1.3 s
+époque   9  perte 1.4837  test 0.4425  1.3 s
+époque  10  perte 1.4401  test 0.4623  1.3 s
+époque  11  perte 1.4105  test 0.4473  1.3 s
+époque  12  perte 1.3708  test 0.4744  1.4 s
+époque  13  perte 1.3149  test 0.4845  1.4 s
+époque  14  perte 1.2692  test 0.5158  1.3 s
+époque  15  perte 1.2020  test 0.5273  1.3 s
+époque  16  perte 1.1656  test 0.5253  1.3 s
+époque  17  perte 1.1063  test 0.5526  1.3 s
+époque  18  perte 1.0237  test 0.5327  1.3 s
+époque  19  perte 1.0124  test 0.5772  1.3 s
+époque  20  perte 0.9443  test 0.5768  1.4 s
+époque  21  perte 0.9031  test 0.6027  1.3 s
+époque  22  perte 0.8427  test 0.6086  1.3 s
+époque  23  perte 0.7919  test 0.6240  1.3 s
+époque  24  perte 0.7482  test 0.6225  1.3 s
+époque  25  perte 0.7045  test 0.6333  1.3 s
+époque  26  perte 0.6688  test 0.6354  1.3 s
+époque  27  perte 0.6406  test 0.6423  1.4 s
+époque  28  perte 0.6233  test 0.6425  1.3 s
+époque  29  perte 0.6051  test 0.6454  1.3 s
+époque  30  perte 0.5991  test 0.6456  1.3 s
+{'tag': 'random', 'kind': 'random', 'ckpt_epoch': '—', 'space': 'h', 'label_frac': 1.0, 'knn': 0.3901, 'probe': 0.4264}
+{'tag': 'random', 'kind': 'random', 'ckpt_epoch': '—', 'space': 'h', 'label_frac': 0.1, 'knn': 0.3227, 'probe': 0.3774}
+{'tag': 'random', 'kind': 'random', 'ckpt_epoch': '—', 'space': 'h', 'label_frac': 0.01, 'knn': 0.2489, 'probe': 0.2645}
+{'tag': 'teacher-ep10', 'kind': 'simclr', 'ckpt_epoch': 10, 'space': 'h', 'label_frac': 1.0, 'knn': 0.6687, 'probe': 0.7315}
+{'tag': 'teacher-ep25', 'kind': 'simclr', 'ckpt_epoch': 25, 'space': 'h', 'label_frac': 1.0, 'knn': 0.7034, 'probe': 0.7593}
+{'tag': 'teacher-ep50', 'kind': 'simclr', 'ckpt_epoch': 50, 'space': 'h', 'label_frac': 1.0, 'knn': 0.7264, 'probe': 0.77}
+{'tag': 'teacher-ep100', 'kind': 'simclr', 'ckpt_epoch': 100, 'space': 'h', 'label_frac': 1.0, 'knn': 0.714, 'probe': 0.7751}
+{'tag': 'teacher-ep200', 'kind': 'simclr', 'ckpt_epoch': 200, 'space': 'h', 'label_frac': 1.0, 'knn': 0.7503, 'probe': 0.7957}
+{'tag': 'teacher-ep500', 'kind': 'simclr', 'ckpt_epoch': 500, 'space': 'h', 'label_frac': 1.0, 'knn': 0.8753, 'probe': 0.8887}
+{'tag': 'teacher-ep500', 'kind': 'simclr', 'ckpt_epoch': 500, 'space': 'h', 'label_frac': 0.1, 'knn': 0.8576, 'probe': 0.8733}
+{'tag': 'teacher-ep500', 'kind': 'simclr', 'ckpt_epoch': 500, 'space': 'h', 'label_frac': 0.01, 'knn': 0.8088, 'probe': 0.807}
+{'tag': 'teacher-ep500', 'kind': 'simclr', 'ckpt_epoch': 500, 'space': 'z', 'label_frac': 0.1, 'knn': 0.8581, 'probe': 0.8638}
+{'tag': 'teacher-ep500', 'kind': 'simclr', 'ckpt_epoch': 500, 'space': 'z', 'label_frac': 0.01, 'knn': 0.8109, 'probe': 0.7957}
+{'tag': 'sup-e30', 'kind': 'sup', 'ckpt_epoch': 30, 'space': 'h', 'label_frac': 1.0, 'knn': 0.9271, 'probe': 0.927}
+{'tag': 'sup-e30-frac10', 'kind': 'sup', 'ckpt_epoch': 30, 'space': 'h', 'label_frac': 0.1, 'knn': 0.6382, 'probe': 0.6526}

@@ -1,0 +1,2 @@
+tag,epochs,batch,accum,tau,aug,seed,loss_init,loss_final,knn,align,uniform,epoch_s,total_min,peak_gb
+e30,30,512,1,0.2,full,0,6.8997,3.0804,0.7804,0.2962,-3.7672,14.1,9.7,2.64
