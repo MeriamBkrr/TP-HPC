@@ -443,3 +443,88 @@ La comparaison montre que le pré-entraînement ImageNet fournit déjà des repr
 La meilleure configuration observée est Batch-hard Triplet avec un learning rate de 3e-5, qui atteint 51,50 % de Recall@1 sur les classes de test. ArcFace obtient de bons résultats en validation, mais ne dépasse pas Triplet sur le test.
 
 Ces résultats illustrent l'importance du choix des hyperparamètres et de l'évaluation sur des classes jamais vues pendant l'entraînement. Le meilleur score observé sur ce jeu de test ne constitue pas une garantie de performance sur d'autres ensembles de données.
+
+# Exercice 5 — Visualisation et analyse des échecs
+
+## 5.1. Visualisation des représentations CIFAR-10
+
+Le Projector TensorBoard permet de visualiser les représentations apprises par les quatre encodeurs : aléatoire, SimCLR entraîné pendant 30 époques, SimCLR enseignant entraîné pendant 500 époques et modèle supervisé.
+
+Les projections t-SNE et UMAP permettent d'observer l'organisation des représentations et les mélanges entre classes. Elles complètent les mesures quantitatives de l'exercice 2 : le k-NN et la sonde linéaire évaluent les performances, tandis que le Projector permet d'examiner visuellement les voisinages et les confusions.
+
+Les résultats quantitatifs montrent une progression nette entre l'encodeur aléatoire et les encodeurs entraînés. Pour le modèle aléatoire, le k-NN atteint 39,01 % et la sonde linéaire 42,64 %. Notre SimCLR atteint respectivement 78,00 % et 81,10 %. Le SimCLR enseignant à 500 époques atteint 87,53 % et 88,87 %, tandis que le modèle supervisé atteint environ 92,7 %.
+
+Ces résultats indiquent que l'apprentissage des représentations améliore nettement la séparation des classes. Le modèle supervisé reste le meilleur sur CIFAR-10, mais le pré-entraînement auto-supervisé permet déjà d'obtenir des représentations très informatives sans utiliser les étiquettes pendant son entraînement.
+
+Les captures du Projector permettent de compléter cette comparaison en identifiant les classes visuellement proches et les zones de mélange entre catégories.
+
+## 5.2. Visualisation des représentations CUB-200
+
+Les représentations des 20 premières espèces du jeu de test ont été visualisées avec les modèles Triplet et ArcFace.
+
+Les deux méthodes apprennent des représentations utiles, mais leurs résultats quantitatifs sur l'ensemble du test montrent un léger avantage du Triplet dans notre expérience initiale :
+
+- Triplet : Recall@1 = 49,78 %.
+- ArcFace : Recall@1 = 47,59 %.
+
+Les expériences complémentaires montrent toutefois que les hyperparamètres influencent les résultats. Avec un taux d'apprentissage de 3e-5, le Triplet atteint 51,50 % de Recall@1, contre 49,58 % pour ArcFace.
+
+Les projections doivent être interprétées à partir des voisinages et des mélanges entre espèces, et non uniquement à partir de la taille apparente des amas.
+
+## 5.3. Analyse des échecs CUB
+
+Les grilles failures_triplet.png et failures_arcface.png présentent les requêtes mal classées en Recall@1 et leurs cinq plus proches voisins.
+
+Le cadre bleu désigne la requête, le vert un voisin de la même espèce et le rouge un voisin d'une autre espèce.
+
+Résultats sur les 5 924 images de test :
+
+| Méthode | Échecs Recall@1 | Recall@1 |
+|---|---:|---:|
+| Triplet | 2 983 | 49,65 % |
+| ArcFace | 3 097 | 47,72 % |
+
+Les journaux montrent plusieurs confusions entre espèces visuellement proches :
+
+- **Espèces proches :** les vireos, les warblers, les sparrows et les différentes espèces de sternes apparaissent régulièrement parmi les voisins. Des espèces partageant des couleurs et des formes similaires peuvent produire des représentations proches. Une solution serait d'utiliser davantage d'exemples difficiles et des données plus nombreuses pour ces espèces.
+- **Ressemblance entre espèces apparentées :** les confusions entre Common Raven et White-necked Raven illustrent la difficulté de distinguer des espèces présentant une apparence générale similaire. Des caractéristiques visuelles plus fines pourraient améliorer la distinction.
+- **Variabilité des images :** les différences de pose, de cadrage et d'arrière-plan peuvent modifier fortement l'apparence d'un oiseau. Des augmentations adaptées, un recadrage plus pertinent et une attention portée à la région de l'oiseau pourraient limiter cet effet.
+- **Variabilité au sein d'une espèce :** les différences d'âge, de plumage ou de sexe peuvent rendre deux individus d'une même espèce très différents. Il faudrait enrichir les données d'entraînement avec cette diversité.
+
+Ces catégories constituent des hypothèses explicatives à partir des confusions observées dans les journaux et les grilles. Elles ne permettent pas d'attribuer avec certitude chaque erreur à une cause visuelle unique.
+
+Le Triplet obtient moins d'échecs que l'ArcFace dans notre expérience initiale. Il constitue donc un choix légèrement plus performant pour la recherche de voisins similaires sur ce jeu de test.
+
+## 5.4. Limites de t-SNE et UMAP
+
+t-SNE et UMAP projettent des représentations de grande dimension dans un espace en deux dimensions. Cette réduction facilite la visualisation, mais entraîne une perte d'information.
+
+Les distances entre groupes et leur taille apparente ne reflètent pas nécessairement les distances réelles dans l'espace initial. Les résultats dépendent également des paramètres de projection et, selon la méthode, de l'initialisation.
+
+Une séparation visuelle en deux dimensions ne garantit donc pas une bonne performance de classification. Il faut compléter l'analyse par des métriques quantitatives telles que le k-NN, la sonde linéaire et Recall@k.
+
+# Conclusion générale et recommandation
+
+## Pré-entraînement auto-supervisé : un million d'images non annotées et 5 000 images annotées
+
+Je recommanderais un pré-entraînement auto-supervisé lorsque l'entreprise possède un grand volume d'images non annotées et peu de données annotées.
+
+Le million d'images permet d'apprendre des représentations générales sans mobiliser de ressources humaines pour annoter chaque image. Les 5 000 images annotées peuvent ensuite servir à entraîner une sonde linéaire, à ajuster le modèle ou à réaliser une spécialisation sur la tâche cible.
+
+Cette approche est particulièrement intéressante lorsque l'annotation est coûteuse et que les images non annotées sont représentatives des données utilisées en production. Elle nécessite toutefois un coût initial de calcul pour le pré-entraînement et une validation sur la tâche réelle.
+
+Nos expériences CIFAR-10 illustrent cet intérêt : notre SimCLR entraîné pendant 30 époques obtient 81,10 % avec la sonde linéaire, contre 42,64 % pour l'encodeur aléatoire.
+
+## Choix d'une perte pour un moteur de recherche de produits similaires
+
+Pour construire un moteur de recherche de produits similaires, je privilégierais une perte de type Triplet.
+
+L'objectif est de rapprocher les représentations de produits similaires et d'éloigner celles de produits différents. Cette approche correspond directement à la recherche par voisinage dans un espace d'embeddings.
+
+Dans nos expériences CUB, le Triplet obtient le meilleur Recall@1 observé : 51,50 % avec un taux d'apprentissage de 3e-5, contre 49,58 % pour ArcFace avec le même taux d'apprentissage.
+
+ArcFace reste intéressant lorsque les catégories sont connues et relativement fixes, car il apprend à distinguer explicitement les classes. Le Triplet est plus directement adapté à une recherche par similarité, notamment lorsque de nouveaux produits peuvent être ajoutés à la base sans réentraîner un classifieur pour chaque nouvelle catégorie.
+
+En termes de calcul, les expériences CUB ont été relativement rapides sur GPU H100 : environ 1 à 2 minutes par entraînement dans notre configuration. Le pré-entraînement SimCLR CIFAR-10 de 30 époques a pris environ 9,7 minutes sur H100. Ces durées donnent un ordre de grandeur pour nos petits jeux de données, mais ne peuvent pas être extrapolées directement à un million d'images.
+
+Pour une application réelle, je commencerais par un pré-entraînement auto-supervisé, puis un entraînement Triplet avec des exemples positifs et négatifs représentatifs. Je mesurerais ensuite Recall@k, la latence de recherche et le coût mémoire de l'indexation avant le déploiement.
