@@ -369,3 +369,77 @@ Enfin, les pertes finales ne doivent pas être comparées directement entre les 
 ### Conclusion
 
 L'accumulation des gradients est une technique utile pour limiter la mémoire nécessaire à l'entraînement. Toutefois, elle ne remplace pas un vrai grand batch dans l'apprentissage contrastif, car elle ne permet pas d'utiliser simultanément tous les exemples comme négatifs dans la même perte InfoNCE.
+
+## Exercice 4 — Apprentissage métrique sur CUB-200
+
+### Protocole expérimental
+
+Le jeu CUB-200-2011 est séparé par classes :
+- Entraînement : classes 1 à 80, soit 4 672 images.
+- Validation : classes 81 à 100, soit 1 192 images.
+- Test : classes 101 à 200, soit 5 924 images.
+
+Le modèle utilisé est un ResNet-18 pré-entraîné sur ImageNet, suivi d'une projection linéaire de dimension 512 vers 128.
+
+Trois approches sont comparées :
+1. ImageNet : utilisation directe des représentations de 512 dimensions, sans entraînement sur CUB.
+2. Triplet : apprentissage avec batch-hard triplet loss, marge 0,2 et échantillonnage P×K = 16×4.
+3. ArcFace : apprentissage avec une marge angulaire m = 0,3 et un facteur d'échelle s = 30.
+
+Les deux méthodes entraînées utilisent AdamW et un scheduler Cosine Annealing pendant 15 époques. Le meilleur checkpoint est sélectionné selon le Recall@1 de validation. Le jeu de test est évalué une seule fois après cette sélection.
+
+### Résultats
+
+| Méthode | Meilleure époque | Validation R@1 | Train R@1 | Test R@1 | Test R@2 | Test R@4 | Test R@8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ImageNet | 0 | 86,41 % | 60,98 % | 47,84 % | 60,55 % | 73,26 % | 83,85 % |
+| Triplet | 15 | 86,66 % | 82,94 % | 49,78 % | 62,37 % | 73,73 % | 83,51 % |
+| ArcFace | 11 | 87,50 % | 96,53 % | 47,59 % | 61,34 % | 72,91 % | 82,93 % |
+
+### Analyse
+
+La référence ImageNet obtient déjà un Recall@1 de 47,84 % sur les classes de test, ce qui montre que les représentations visuelles pré-entraînées sont utiles même sans adaptation à CUB-200.
+
+Triplet améliore légèrement les performances sur le test : son Recall@1 atteint 49,78 %, le meilleur résultat des trois méthodes. L'apprentissage métrique permet donc une amélioration, mais celle-ci reste modeste.
+
+ArcFace obtient le meilleur Recall@1 en validation (87,50 %) et un Recall@1 d'entraînement très élevé (96,53 %). Cependant, cette performance ne se retrouve pas sur les classes de test, où son Recall@1 est de 47,59 %. Cela suggère une adaptation importante aux classes d'entraînement sans amélioration équivalente de la généralisation.
+
+L'écart entre les résultats de validation et de test doit être interprété avec prudence : les deux ensembles contiennent des classes différentes et leur difficulté peut varier. La validation ne contient que 20 classes, tandis que le test en contient 100.
+
+Le Recall@k augmente avec k pour les trois méthodes : en considérant davantage de voisins, on retrouve plus facilement au moins une image de la même classe. À R@8, les trois approches dépassent 82 % sur le test.
+
+Enfin, le Recall@1 d'entraînement est calculé sur les images d'entraînement elles-mêmes, utilisées comme requêtes et comme galerie (en excluant chaque image elle-même). Il s'agit donc d'une mesure sur les données vues, potentiellement optimiste, et non d'une mesure de généralisation.
+
+### Conclusion
+
+Sur cette expérience, Triplet obtient le meilleur résultat de test, tandis qu'ArcFace obtient le meilleur résultat de validation. La référence ImageNet reste compétitive et montre l'intérêt du pré-entraînement. Les résultats soulignent l'importance d'évaluer les méthodes sur des classes jamais vues pendant l'apprentissage.
+
+### Expériences complémentaires (Ex4bis)
+
+Cinq expériences supplémentaires ont été réalisées pour étudier la sensibilité des méthodes à la graine aléatoire, à la marge ArcFace et au taux d'apprentissage.
+
+| Expérience | Graine | Paramètre modifié | Validation R@1 | Train R@1 | Test R@1 |
+|---|---:|---|---:|---:|---:|
+| Triplet | 0 | Configuration initiale | 86,66 % | 82,94 % | 49,78 % |
+| Triplet | 1 | Graine | 87,25 % | 76,63 % | 49,54 % |
+| ArcFace | 0 | Configuration initiale | 87,50 % | 96,53 % | 47,59 % |
+| ArcFace | 1 | Graine | 87,42 % | 83,33 % | 47,89 % |
+| ArcFace | 0 | Marge m = 0,5 | 86,83 % | 90,73 % | 49,56 % |
+| Triplet | 0 | Learning rate = 3e-5 | 86,24 % | 72,92 % | 51,50 % |
+| ArcFace | 0 | Learning rate = 3e-5 | 86,58 % | 82,04 % | 49,58 % |
+
+#### Analyse des expériences complémentaires
+
+**Influence de la graine aléatoire :** les résultats de Triplet sont proches entre les deux graines (49,78 % et 49,54 % de Recall@1 test). ArcFace présente également des résultats proches (47,59 % et 47,89 %). Cela indique une certaine stabilité des performances sur ces deux exécutions, sans toutefois suffire à caractériser leur variabilité statistique.
+
+**Influence de la marge ArcFace :** augmenter la marge angulaire de 0,3 à 0,5 améliore le Recall@1 test de 47,59 % à 49,56 %. Le score de validation diminue légèrement, ce qui rappelle que le meilleur réglage sur validation n'est pas nécessairement celui qui donne le meilleur résultat sur un test indépendant.
+
+**Influence du learning rate :** diminuer le learning rate de 1e-4 à 3e-5 améliore le Recall@1 test de Triplet de 49,78 % à 51,50 %. Cette configuration obtient le meilleur résultat de l'ensemble des expériences. Pour ArcFace, le même changement améliore également le Recall@1 test, de 47,59 % à 49,58 %.
+
+#### Conclusion finale de l'exercice 4
+
+La comparaison montre que le pré-entraînement ImageNet fournit déjà des représentations pertinentes pour la recherche d'images d'oiseaux. L'apprentissage métrique permet d'améliorer ces représentations, mais les gains restent modérés et dépendent des hyperparamètres.
+
+La meilleure configuration observée est Batch-hard Triplet avec un learning rate de 3e-5, qui atteint 51,50 % de Recall@1 sur les classes de test. ArcFace obtient de bons résultats en validation, mais ne dépasse pas Triplet sur le test.
+
+Ces résultats illustrent l'importance du choix des hyperparamètres et de l'évaluation sur des classes jamais vues pendant l'entraînement. Le meilleur score observé sur ce jeu de test ne constitue pas une garantie de performance sur d'autres ensembles de données.
