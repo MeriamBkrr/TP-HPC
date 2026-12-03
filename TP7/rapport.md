@@ -269,3 +269,103 @@ Cet exercice montre que le pré-entraînement contrastif SimCLR permet d'apprend
 Notre modèle entraîné pendant 30 époques obtient 81,10 % en linear probe dans l'espace `h`. Le checkpoint enseignant à 500 époques atteint 88,87 %, tandis que le modèle supervisé entraîné avec toutes les étiquettes atteint 92,70 % en linear probe.
 
 L'espace `h` est globalement plus performant que l'espace `z` pour notre modèle. Enfin, les expériences avec 1 % et 10 % des labels montrent que les représentations apprises par SimCLR réduisent la dépendance à une grande quantité de données annotées.
+
+# Exercice 3 — Température et augmentations
+
+## 3.1 Résultats des six expériences
+
+Les six expériences sont réalisées pendant 10 époques, avec une taille de batch de 256 et une graine identique. Chaque expérience modifie un seul paramètre par rapport à la référence.
+
+| Expérience | Température | Augmentations | k-NN | Alignement | Uniformité | Perte finale |
+|---|---:|---|---:|---:|---:|---:|
+| abl-ref | 0,2 | Complètes | 70,19 % | 0,3566 | -3,6965 | 2,6971 |
+| abl-tau005 | 0,05 | Complètes | 67,63 % | 0,3767 | -3,4433 | 0,7130 |
+| abl-tau05 | 0,5 | Complètes | 66,97 % | 0,2796 | -3,2921 | 4,6796 |
+| abl-tau1 | 1,0 | Complètes | 62,25 % | 0,2391 | -2,7925 | 5,4327 |
+| abl-nocolor | 0,2 | Sans couleur | 45,90 % | 0,1596 | -3,8430 | 2,0166 |
+| abl-nocrop | 0,2 | Sans recadrage | 43,32 % | 0,0202 | -3,9248 | 1,6042 |
+
+Les métriques d'alignement et d'uniformité sont calculées dans l'espace de projection z. Selon les critères de Wang et Isola, des valeurs plus faibles indiquent un meilleur alignement des vues positives et une meilleure uniformité des représentations sur la sphère.
+
+## 3.2 Effet de la température
+
+La température contrôle la concentration de la distribution softmax dans la perte InfoNCE.
+
+Une température faible, comme 0,05, accentue les différences de similarité et donne davantage de poids aux négatifs difficiles. Cela peut rendre l'apprentissage plus sensible aux faux négatifs : deux images appartenant à la même classe peuvent être considérées comme négatives.
+
+Dans nos expériences, la température 0,2 obtient la meilleure précision k-NN (70,19 %). Avec 0,5, elle descend à 66,97 %, puis à 62,25 % avec 1,0. Une température trop élevée semble donc réduire la qualité des représentations apprises dans cette expérience.
+
+La perte finale ne permet pas de comparer directement les températures. En effet, la température intervient dans la division des similarités avant le softmax et modifie l'échelle des logits ainsi que la valeur de l'objectif. La perte de 0,713 obtenue avec 0,05 ne signifie donc pas que cette représentation est meilleure que celle obtenue avec 0,2.
+
+## 3.3 Effet des augmentations
+
+La suppression de la distorsion de couleur fait passer la précision k-NN de 70,19 % à 45,90 %. Sans cette transformation, le réseau peut exploiter les couleurs dominantes et les corrélations entre couleurs et classes comme raccourci, plutôt que d'apprendre des caractéristiques visuelles robustes.
+
+La suppression du recadrage entraîne une baisse encore plus importante, avec une précision de 43,32 %. Les deux vues conservent alors le même cadrage global. Le réseau peut s'appuyer sur la position des objets, l'arrière-plan et la structure globale de l'image, sans apprendre suffisamment à reconnaître les objets à différentes échelles ou à partir de leurs différentes parties.
+
+Les valeurs d'alignement et d'uniformité sont pourtant plus faibles dans ces deux expériences. Cela montre que ces métriques ne suffisent pas à évaluer la qualité sémantique des représentations : un meilleur alignement et une meilleure uniformité ne garantissent pas une meilleure classification.
+
+## 3.4 Limites d'une expérience de 10 époques
+
+Ces conclusions doivent être nuancées, car les expériences ne durent que 10 époques. Les effets observés peuvent évoluer avec un entraînement plus long. Certaines configurations pourraient notamment apprendre plus lentement et rattraper leur retard.
+
+Pour vérifier la stabilité des conclusions, il faudrait répéter les six expériences sur 500 époques, avec les mêmes configurations et plusieurs graines, puis comparer les courbes d'apprentissage et les performances finales.
+
+Une extrapolation linéaire à partir des durées observées donne un coût d'environ 15 heures de GPU pour les six entraînements de 500 époques. Cette expérience serait donc nettement plus coûteuse.
+
+## 3.5 Durée des époques et goulot d'étranglement
+
+| Expérience | Durée moyenne d'une époque |
+|---|---:|
+| abl-ref | 21,1 s |
+| abl-tau005 | 18,0 s |
+| abl-tau05 | 14,0 s |
+| abl-tau1 | 15,7 s |
+| abl-nocolor | 10,6 s |
+| abl-nocrop | 17,6 s |
+
+Les expériences sans distorsion de couleur et sans recadrage sont plus rapides que la référence. La suppression de transformations réduit le coût du prétraitement des images, notamment sur les CPU.
+
+Cela indique que les performances ne dépendent pas uniquement de la puissance du GPU. Le chargement et les transformations des données peuvent également limiter le débit d'entraînement. Le pipeline de données constitue donc un goulot d'étranglement potentiel, conformément aux notions étudiées en séance 6.
+
+## 3.6 Conclusion
+
+La température et les augmentations influencent fortement la qualité des représentations contrastives. Dans nos expériences courtes, la température 0,2 offre la meilleure précision k-NN parmi les températures testées. La distorsion de couleur et surtout le recadrage jouent également un rôle important : leur suppression dégrade fortement les performances de classification.
+
+Enfin, les métriques géométriques doivent être interprétées avec la précision k-NN et non isolément. La durée des expériences montre aussi l'importance du prétraitement et du chargement des données dans les performances globales.
+
+## 3.7 Pour aller plus loin : taille du batch et accumulation des gradients
+
+Trois configurations sont comparées pendant 10 époques, avec une température de 0,2 et les mêmes augmentations.
+
+| Configuration | Batch physique | Accumulation | k-NN | Alignement | Uniformité | Perte finale | Temps/époque |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| abl-b64 | 64 | 1 | 69,74 % | 0,3501 | -3,6699 | 1,4962 | 16,8 s |
+| abl-b64-acc4 | 64 | 4 | 69,40 % | 0,3523 | -3,6556 | 1,5188 | 14,3 s |
+| abl-ref | 256 | 1 | 70,19 % | 0,3566 | -3,6965 | 2,6971 | 21,1 s |
+
+Les précisions k-NN sont proches pour les trois configurations. Le vrai batch de 256 obtient le meilleur résultat, avec 70,19 %, contre 69,74 % pour le batch de 64 et 69,40 % pour le batch de 64 avec accumulation.
+
+### L'accumulation remplace-t-elle un vrai grand batch ?
+
+Non, pas dans notre implémentation de la perte InfoNCE.
+
+L'accumulation des gradients permet de calculer plusieurs gradients sur des micro-batchs de 64 exemples, puis de mettre à jour les poids après quatre micro-batchs. Le batch effectif pour l'optimisation est donc de 256 exemples.
+
+Cependant, la perte contrastive est calculée séparément sur chaque micro-batch. Les exemples des autres micro-batchs ne sont pas utilisés comme négatifs. Chaque vue dispose donc d'un ensemble de négatifs plus petit que dans un vrai batch de 256.
+
+Avec un vrai batch de 256, la perte InfoNCE bénéficie de davantage de négatifs simultanément, ce qui modifie le signal contrastif et peut améliorer la qualité des représentations.
+
+L'accumulation ne reproduit donc pas exactement un grand batch pour InfoNCE, même si elle permet d'obtenir un batch effectif comparable pour la mise à jour des paramètres.
+
+### Comparaison des durées
+
+Le vrai batch de 256 est le plus lent avec 21,1 secondes par époque. Le batch de 64 prend 16,8 secondes et l'accumulation de quatre micro-batchs 14,3 secondes.
+
+L'accumulation peut réduire les besoins en mémoire, mais elle implique plusieurs passages avant et arrière. Les durées observées dépendent également des coûts de calcul et de synchronisation. Elles ne constituent donc pas une règle générale de performance.
+
+Enfin, les pertes finales ne doivent pas être comparées directement entre les tailles de batch : le nombre de négatifs présents dans le dénominateur d'InfoNCE change avec la taille du batch.
+
+### Conclusion
+
+L'accumulation des gradients est une technique utile pour limiter la mémoire nécessaire à l'entraînement. Toutefois, elle ne remplace pas un vrai grand batch dans l'apprentissage contrastif, car elle ne permet pas d'utiliser simultanément tous les exemples comme négatifs dans la même perte InfoNCE.

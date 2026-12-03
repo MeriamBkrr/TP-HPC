@@ -1,0 +1,78 @@
+50000 images, 195 pas/époque, batch effectif 256, lr 0.300
+perte initiale 6.217  (log(2N-1) = 6.236)
+époque   1  perte 4.5426  k-NN —  14.5 s
+époque   2  perte 3.7504  k-NN —  14.1 s
+époque   3  perte 3.4519  k-NN —  13.9 s
+époque   4  perte 3.2557  k-NN —  14.3 s
+époque   5  perte 3.1173  k-NN —  15.1 s
+époque   6  perte 3.0163  k-NN —  22.0 s
+époque   7  perte 2.9056  k-NN —  22.7 s
+époque   8  perte 2.8179  k-NN —  22.1 s
+époque   9  perte 2.7339  k-NN —  22.0 s
+époque  10  perte 2.6971  k-NN 0.7019  21.1 s
+{'tag': 'abl-ref', 'epochs': 10, 'batch': 256, 'accum': 1, 'tau': 0.2, 'aug': 'full', 'seed': 0, 'loss_init': 6.217, 'loss_final': 2.6971, 'knn': 0.7019, 'align': 0.3566, 'uniform': -3.6965, 'epoch_s': 21.1, 'total_min': 3.2, 'peak_gb': 1.42}
+50000 images, 195 pas/époque, batch effectif 256, lr 0.300
+perte initiale 8.183  (log(2N-1) = 6.236)
+époque   1  perte 4.4318  k-NN —  22.6 s
+époque   2  perte 2.7558  k-NN —  21.7 s
+époque   3  perte 2.1175  k-NN —  22.5 s
+époque   4  perte 1.7432  k-NN —  22.1 s
+époque   5  perte 1.4947  k-NN —  20.9 s
+époque   6  perte 1.2854  k-NN —  20.9 s
+époque   7  perte 1.0800  k-NN —  19.8 s
+époque   8  perte 0.9265  k-NN —  21.0 s
+époque   9  perte 0.7719  k-NN —  19.7 s
+époque  10  perte 0.7130  k-NN 0.6763  18.0 s
+{'tag': 'abl-tau005', 'epochs': 10, 'batch': 256, 'accum': 1, 'tau': 0.05, 'aug': 'full', 'seed': 0, 'loss_init': 8.1834, 'loss_final': 0.713, 'knn': 0.6763, 'align': 0.3767, 'uniform': -3.4433, 'epoch_s': 18.0, 'total_min': 3.6, 'peak_gb': 1.42}
+50000 images, 195 pas/époque, batch effectif 256, lr 0.300
+perte initiale 6.151  (log(2N-1) = 6.236)
+époque   1  perte 5.3555  k-NN —  17.8 s
+époque   2  perte 5.0536  k-NN —  17.3 s
+époque   3  perte 4.9444  k-NN —  16.8 s
+époque   4  perte 4.8799  k-NN —  15.6 s
+époque   5  perte 4.8305  k-NN —  15.9 s
+époque   6  perte 4.7931  k-NN —  14.9 s
+époque   7  perte 4.7554  k-NN —  14.0 s
+époque   8  perte 4.7256  k-NN —  14.2 s
+époque   9  perte 4.6926  k-NN —  14.4 s
+époque  10  perte 4.6796  k-NN 0.6697  14.0 s
+{'tag': 'abl-tau05', 'epochs': 10, 'batch': 256, 'accum': 1, 'tau': 0.5, 'aug': 'full', 'seed': 0, 'loss_init': 6.1509, 'loss_final': 4.6796, 'knn': 0.6697, 'align': 0.2796, 'uniform': -3.2921, 'epoch_s': 14.0, 'total_min': 2.7, 'peak_gb': 1.42}
+50000 images, 195 pas/époque, batch effectif 256, lr 0.300
+perte initiale 6.179  (log(2N-1) = 6.236)
+époque   1  perte 5.7565  k-NN —  14.6 s
+époque   2  perte 5.6033  k-NN —  14.3 s
+époque   3  perte 5.5547  k-NN —  14.2 s
+époque   4  perte 5.5249  k-NN —  14.5 s
+époque   5  perte 5.5000  k-NN —  14.9 s
+époque   6  perte 5.4849  k-NN —  20.8 s
+époque   7  perte 5.4667  k-NN —  23.6 s
+époque   8  perte 5.4530  k-NN —  22.2 s
+époque   9  perte 5.4391  k-NN —  21.6 s
+époque  10  perte 5.4327  k-NN 0.6225  15.7 s
+{'tag': 'abl-tau1', 'epochs': 10, 'batch': 256, 'accum': 1, 'tau': 1.0, 'aug': 'full', 'seed': 0, 'loss_init': 6.1792, 'loss_final': 5.4327, 'knn': 0.6225, 'align': 0.2391, 'uniform': -2.7925, 'epoch_s': 15.7, 'total_min': 3.1, 'peak_gb': 1.42}
+50000 images, 195 pas/époque, batch effectif 256, lr 0.300
+perte initiale 5.505  (log(2N-1) = 6.236)
+époque   1  perte 2.9719  k-NN —  11.8 s
+époque   2  perte 2.4829  k-NN —  10.7 s
+époque   3  perte 2.3600  k-NN —  10.1 s
+époque   4  perte 2.2846  k-NN —  10.8 s
+époque   5  perte 2.2305  k-NN —  11.1 s
+époque   6  perte 2.1729  k-NN —  9.8 s
+époque   7  perte 2.1241  k-NN —  11.0 s
+époque   8  perte 2.0763  k-NN —  11.0 s
+époque   9  perte 2.0399  k-NN —  10.8 s
+époque  10  perte 2.0166  k-NN 0.4590  10.6 s
+{'tag': 'abl-nocolor', 'epochs': 10, 'batch': 256, 'accum': 1, 'tau': 0.2, 'aug': 'no-color', 'seed': 0, 'loss_init': 5.505, 'loss_final': 2.0166, 'knn': 0.459, 'align': 0.1596, 'uniform': -3.843, 'epoch_s': 10.6, 'total_min': 2.0, 'peak_gb': 1.42}
+50000 images, 195 pas/époque, batch effectif 256, lr 0.300
+perte initiale 6.021  (log(2N-1) = 6.236)
+époque   1  perte 2.4654  k-NN —  16.7 s
+époque   2  perte 1.7759  k-NN —  14.3 s
+époque   3  perte 1.7128  k-NN —  17.4 s
+époque   4  perte 1.6835  k-NN —  17.7 s
+époque   5  perte 1.6669  k-NN —  17.2 s
+époque   6  perte 1.6496  k-NN —  15.6 s
+époque   7  perte 1.6328  k-NN —  16.8 s
+époque   8  perte 1.6192  k-NN —  17.1 s
+époque   9  perte 1.6096  k-NN —  17.2 s
+époque  10  perte 1.6042  k-NN 0.4332  17.6 s
+{'tag': 'abl-nocrop', 'epochs': 10, 'batch': 256, 'accum': 1, 'tau': 0.2, 'aug': 'no-crop', 'seed': 0, 'loss_init': 6.0211, 'loss_final': 1.6042, 'knn': 0.4332, 'align': 0.0202, 'uniform': -3.9248, 'epoch_s': 17.6, 'total_min': 3.0, 'peak_gb': 1.42}
