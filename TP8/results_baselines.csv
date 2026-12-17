@@ -1,0 +1,2 @@
+tag,model,split,R@10,NDCG@10,R@20,NDCG@20,HR@10_s100,avg_pop,coverage,pct_popular,dGAP_N,dGAP_D,dGAP_B,R@20_tail
+pop,pop,llo,0.0353,0.0173,0.0636,0.0244,0.4363,0.4163,0.0534,1.0,2.8355,1.6637,1.0338,0.0

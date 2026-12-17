@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Model checkpoints
+*.pth
+*.pt
+
+# Datasets
+data/
+data_r4/
+
+# Training outputs
+logs/
+runs/
+traces/
+checkpoints/
+
+# SLURM outputs
+*.out
